@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#add8e6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ArtTrack">
+<meta name="description" content="ArtTrack Commission Tracker">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>ArtTrack — Commission Tracker</title>
+<style>
+:root{--bg:#eaf7ff;--panel:#fff;--blue:#5aa9e6;--blue2:#d8efff;--navy:#214b70;--text:#24384b;--muted:#71869a;--line:#d7e9f5;--shadow:0 8px 26px #4b8db51a}
+*{box-sizing:border-box}html{margin:0;min-height:100%;width:100%;background:var(--bg);overflow-x:hidden;overflow-y:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-y}body{margin:0;min-height:100vh;min-height:100dvh;width:100%;overflow-x:hidden;overflow-y:visible;background:linear-gradient(145deg,#eaf7ff,#dff1ff 55%,#f7fbff);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:pan-y;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}.app{width:min(1120px,100%);margin:auto;padding:18px 16px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:54px;height:54px;border-radius:15px;box-shadow:var(--shadow)}h1{font-size:24px;line-height:1.1;margin:0;color:var(--navy)}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;background:var(--blue2);color:var(--navy)}.btn.primary{background:var(--blue);color:white}.btn.danger{background:#ffe5e5;color:#a33}.btn.small{padding:7px 10px;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 18px}.stat,.panel,.commission{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:16px}.stat .label{font-size:12px;color:var(--muted);font-weight:650}.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:4px;overflow-wrap:anywhere}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.toolbar input{max-width:380px}.panel{padding:18px;margin:14px 0}.panel h2{margin:0 0 14px;color:var(--navy);font-size:18px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#48647c}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fbfdff;color:var(--text);outline:none;min-height:43px}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5aa9e622}textarea{min-height:82px;resize:vertical}.preview{display:none;max-width:180px;max-height:180px;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin-top:7px}.formbuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.commission{padding:14px;display:flex;gap:12px;min-width:0}.thumb{width:94px;height:94px;flex:0 0 94px;border-radius:13px;background:#eff8ff;object-fit:cover;border:1px solid var(--line)}.thumb.empty{display:grid;place-items:center;color:#8aaac2;font-size:12px;text-align:center}.details{min-width:0;flex:1}.details h3{margin:0 0 4px;color:var(--navy);font-size:16px;overflow-wrap:anywhere}.meta{font-size:13px;color:var(--muted);margin:2px 0;overflow-wrap:anywhere}.money{font-weight:750;color:#285d86;margin-top:6px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#e8f5ff;color:#28638e;font-size:11px;font-weight:750;margin:4px 0}.cardbuttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.empty-state{text-align:center;color:var(--muted);padding:32px 12px;border:1px dashed #b9d7ea;border-radius:16px;background:#ffffff88}.settings{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.settings .field{max-width:190px}.note{font-size:12px;color:var(--muted);margin-top:10px}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:760px){.app{padding:13px 12px 35px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.list{grid-template-columns:1fr}.top{align-items:flex-start}.brand img{width:46px;height:46px}h1{font-size:21px}.toolbar{align-items:stretch;flex-direction:column}.toolbar input{max-width:none}}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.commission{gap:9px;padding:11px}.thumb{width:76px;height:76px;flex-basis:76px}.actions .btn{padding:9px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+ <div class="brand"><img src="./icon-192.png" alt="ArtTrack icon"><div><h1>ArtTrack</h1><div class="sub">Art Commission Tracker</div></div></div>
+ <div class="actions"><button class="btn" id="exportBtn">Export</button><button class="btn" id="importBtn">Import</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
+</header>
+<section class="stats">
+ <div class="stat"><div class="label">Total Sales</div><strong id="totalSales">₱0.00</strong></div>
+ <div class="stat"><div class="label">In Progress</div><strong id="inProgress">0</strong></div>
+ <div class="stat"><div class="label">Completed</div><strong id="completed">0</strong></div>
+ <div class="stat"><div class="label">Paid Earnings</div><strong id="paidEarnings">₱0.00</strong></div>
+</section>
+<div class="toolbar"><div><button class="btn primary" id="addBtn">＋ Add Commission</button></div><input id="search" type="search" placeholder="Search customer or artwork..."></div>
+<section class="panel hidden" id="formPanel">
+ <h2 id="formTitle">Add Commission</h2>
+ <form id="commissionForm">
+ <div class="formgrid">
+  <div class="field"><label for="customer">Customer name *</label><input id="customer" required maxlength="100" placeholder="Customer name"></div>
+  <div class="field"><label for="artwork">Artwork name *</label><input id="artwork" required maxlength="120" placeholder="Artwork title"></div>
+  <div class="field"><label for="price">Commission price *</label><input id="price" type="number" min="0" step="0.01" required placeholder="0.00"></div>
+  <div class="field"><label for="currency">Price currency</label><select id="currency"><option value="PHP">PHP (₱)</option><option value="USD">USD ($)</option></select></div>
+  <div class="field"><label for="paid">Amount paid</label><input id="paid" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="paidCurrency">Paid currency</label><select id="paidCurrency"><option value="PHP">PHP (₱)</option><option value="USD">USD ($)</option></select></div>
+  <div class="field"><label for="deadline">Deadline</label><input id="deadline" type="date"></div>
+  <div class="field"><label for="status">Status</label><select id="status"><option>Pending</option><option>In Progress</option><option>For Approval</option><option>Completed</option><option>Cancelled</option></select></div>
+  <div class="field full"><label for="image">Artwork image</label><input id="image" type="file" accept="image/*"><img id="imagePreview" class="preview" alt="Artwork preview"><div class="note">Images are saved on this device in your browser/app storage.</div></div>
+  <div class="field full"><label for="notes">Notes</label><textarea id="notes" placeholder="Details, revisions, reminders..."></textarea></div>
+ </div>
+ <div class="formbuttons"><button class="btn primary" type="submit">Save Commission</button><button class="btn" type="button" id="cancelBtn">Cancel</button></div>
+ </form>
+</section>
+<section class="panel">
+ <h2>Commissions</h2>
+ <div id="commissionList" class="list"></div>
+ <div id="empty" class="empty-state">No commissions yet. Select “Add Commission” to start.</div>
+</section>
+<section class="panel">
+ <h2>Currency Settings</h2>
+ <div class="settings"><div class="field"><label for="rate">1 USD = PHP</label><input id="rate" type="number" min="0.01" step="0.01"></div><button class="btn" id="saveRate">Save rate</button></div>
+ <div class="note">Conversion is for display and summaries. Default rate: ₱58 per USD. Change it when needed.</div>
+</section>
+<footer>ArtTrack · Your commission records are stored locally on this device. Export a backup regularly.</footer>
+</main>
+<script>
+const KEY='arttrack_commissions_v1', RATE='arttrack_usd_rate_v1', DB='ArtTrackImages', STORE='images';
+let records=[], editingId=null, selectedImage=null, db=null, rate=Number(localStorage.getItem(RATE))||58;
+const $=id=>document.getElementById(id);
+const money=(n,c='PHP')=>{const v=Number(n)||0;return new Intl.NumberFormat('en-PH',{style:'currency',currency:c,maximumFractionDigits:2}).format(v)};
+const php=(n,c)=>Number(n||0)*(c==='USD'?rate:1);
+function load(){try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{records=[]} $('rate').value=rate; render()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return}const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>resolve(null)})}
+function imagePut(id,blob){return new Promise(resolve=>{if(!db){resolve(false);return}const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(blob,id);tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false)})}
+function imageGet(id){return new Promise(resolve=>{if(!db){resolve(null);return}const req=db.transaction(STORE).objectStore(STORE).get(id);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>resolve(null)})}
+function imageDelete(id){if(db){const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id)}}
+function toDataURL(blob){return new Promise(resolve=>{if(!blob){resolve(null);return}const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>resolve(null);r.readAsDataURL(blob)})}
+function fromDataURL(url){return fetch(url).then(r=>r.blob())}
+function showForm(record=null){editingId=record?.id||null;selectedImage=null;$('commissionForm').reset();$('imagePreview').style.display='none';$('imagePreview').src='';$('formTitle').textContent=record?'Edit Commission':'Add Commission';if(record){for(const k of ['customer','artwork','price','currency','paid','paidCurrency','deadline','status','notes'])$(k).value=record[k]??(k==='paid'?0:'');imageGet(record.id).then(blob=>{if(blob){const u=URL.createObjectURL(blob);$('imagePreview').src=u;$('imagePreview').style.display='block'}})}else{$('currency').value='PHP';$('paidCurrency').value='PHP';$('paid').value=0;$('status').value='Pending'}$('formPanel').classList.remove('hidden');requestAnimationFrame(()=>$('formPanel').scrollIntoView({behavior:'smooth',block:'start'}))}
+function closeForm(){$('formPanel').classList.add('hidden');$('commissionForm').reset();$('imagePreview').style.display='none';selectedImage=null;editingId=null}
+$('addBtn').onclick=()=>showForm();$('cancelBtn').onclick=closeForm;
+$('image').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please choose an image file.');return}selectedImage=f;const u=URL.createObjectURL(f);$('imagePreview').src=u;$('imagePreview').style.display='block'});
+$('commissionForm').addEventListener('submit',async e=>{e.preventDefault();const id=editingId||('c'+Date.now()+Math.random().toString(16).slice(2));const old=records.find(x=>x.id===id);const rec={id,customer:$('customer').value.trim(),artwork:$('artwork').value.trim(),price:Number($('price').value),currency:$('currency').value,paid:Number($('paid').value)||0,paidCurrency:$('paidCurrency').value,deadline:$('deadline').value,status:$('status').value,notes:$('notes').value.trim(),created:old?.created||new Date().toISOString()};if(selectedImage)await imagePut(id,selectedImage);records=old?records.map(x=>x.id===id?rec:x):[rec,...records];persist();closeForm()});
+async function render(){const list=$('commissionList'),q=$('search').value.toLowerCase();list.innerHTML='';let total=0,paid=0,progress=0,done=0;for(const r of records){total+=php(r.price,r.currency);paid+=php(r.paid,r.paidCurrency);if(r.status==='In Progress')progress++;if(r.status==='Completed')done++} $('totalSales').textContent=money(total);$('paidEarnings').textContent=money(paid);$('inProgress').textContent=progress;$('completed').textContent=done;const filtered=records.filter(r=>(r.customer+' '+r.artwork+' '+r.status).toLowerCase().includes(q));$('empty').style.display=filtered.length?'none':'block';for(const r of filtered){const card=document.createElement('article');card.className='commission';const blob=await imageGet(r.id);let thumb;if(blob){thumb=document.createElement('img');thumb.className='thumb';thumb.src=URL.createObjectURL(blob);thumb.alt='Artwork'}else{thumb=document.createElement('div');thumb.className='thumb empty';thumb.textContent='No image'}const d=document.createElement('div');d.className='details';const h=document.createElement('h3');h.textContent=r.artwork;const p1=document.createElement('div');p1.className='meta';p1.textContent='Customer: '+r.customer;const pill=document.createElement('span');pill.className='pill';pill.textContent=r.status;const p2=document.createElement('div');p2.className='money';p2.textContent='Price: '+money(r.price,r.currency)+' · Paid: '+money(r.paid,r.paidCurrency);const balance=php(r.price,r.currency)-php(r.paid,r.paidCurrency);const p3=document.createElement('div');p3.className='meta';p3.textContent='Balance: '+money(Math.max(0,balance))+(r.deadline?' · Due: '+r.deadline:'');d.append(h,p1,pill,p2,p3);if(r.notes){const n=document.createElement('div');n.className='meta';n.textContent='Notes: '+r.notes;d.append(n)}const buttons=document.createElement('div');buttons.className='cardbuttons';const edit=document.createElement('button');edit.className='btn small';edit.textContent='Edit';edit.onclick=()=>showForm(r);const del=document.createElement('button');del.className='btn small danger';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this commission?')){records=records.filter(x=>x.id!==r.id);imageDelete(r.id);persist()}};buttons.append(edit,del);d.append(buttons);card.append(thumb,d);list.append(card)}}
+$('search').addEventListener('input',render);
+$('saveRate').onclick=()=>{const n=Number($('rate').value);if(!(n>0)){alert('Enter a valid exchange rate.');return}rate=n;localStorage.setItem(RATE,String(rate));render();alert('Exchange rate saved.')};
+$('exportBtn').onclick=async()=>{const backup=[];for(const r of records){backup.push({...r,image:await toDataURL(await imageGet(r.id))})}const data={app:'ArtTrack',version:1,rate,records:backup};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ArtTrack-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=='ArtTrack'||!Array.isArray(data.records))throw Error('Invalid ArtTrack backup');if(!confirm('Import backup? This replaces the current commission list.'))return;const next=[];for(const item of data.records){const {image,...r}=item;next.push(r);if(image)await imagePut(r.id,await fromDataURL(image))}records=next;rate=Number(data.rate)||58;localStorage.setItem(RATE,String(rate));localStorage.setItem(KEY,JSON.stringify(records));$('rate').value=rate;render();alert('Backup imported.')}catch(err){alert('Could not import backup: '+err.message)}finally{e.target.value=''}};
+(async()=>{await openDB();load();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+</script>
+</body></html>
